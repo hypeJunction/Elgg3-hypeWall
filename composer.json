@@ -1,6 +1,5 @@
 {
     "name": "hypejunction/hypewall",
-    "version": "3.0.0",
     "type": "elgg-plugin",
     "description": "Rich status updates",
     "homepage": "http://hypejunction.com",
