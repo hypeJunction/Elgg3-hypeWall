@@ -197,7 +197,7 @@ $make_bookmark = function() use ($poster, $container, $address, $post) {
 	}
 
 	$bookmark = new \ElggBookmark();
-	$bookmark->subtype = 'bookmarks';
+	$bookmark->setSubtype('bookmarks');
 	$bookmark->owner_guid = $poster->guid;
 	$bookmark->container_guid = $container->guid;
 	$bookmark->address = $address;
