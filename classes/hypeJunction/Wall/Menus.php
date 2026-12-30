@@ -17,12 +17,9 @@ class Menus {
 	 * @param array  $params Additional params
 	 * @return array Updated menu
 	 */
-	public static function entityMenuSetup($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+	public static function entityMenuSetup(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 
 		$entity = \elgg_extract('entity', $params);
 
@@ -76,12 +73,9 @@ class Menus {
 	 * @param array  $params Additional params
 	 * @return array Updated menu
 	 */
-	public static function riverMenuSetup($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+	public static function riverMenuSetup(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 
 		$item = \elgg_extract('item', $params);
 
@@ -141,12 +135,9 @@ class Menus {
 	 * @param array  $params Additional params
 	 * @return array Updated menu
 	 */
-	public static function ownerBlockMenuSetup($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+	public static function ownerBlockMenuSetup(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 
 		$entity = \elgg_extract('entity', $params);
 
@@ -176,12 +167,9 @@ class Menus {
 	 * @param array  $params Additional params
 	 * @return array Updated menu
 	 */
-	public static function userHoverMenuSetup($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+	public static function userHoverMenuSetup(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 		$entity = \elgg_extract('entity', $params);
 
 		if ($entity instanceof \ElggUser) {
@@ -205,12 +193,9 @@ class Menus {
 	 * @param array          $params Hook params
 	 * @return ElggMenuItem[]
 	 */
-	public static function setupCardMenu($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+	public static function setupCardMenu(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 
 		$user = \elgg_get_logged_in_user_entity();
 		if (!$user) {

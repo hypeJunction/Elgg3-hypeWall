@@ -256,12 +256,9 @@ class Post extends ElggObject {
      * @param mixed $params
      * @return mixed
      */
-    public static function getGraphAlias($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+    public static function getGraphAlias(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 		$return['object'][Post::SUBTYPE] = ':wall';
 		return $return;
 	}
@@ -273,12 +270,9 @@ class Post extends ElggObject {
      * @param mixed $params
      * @return mixed
      */
-    public static function getPostProperties($hook, $type = null, $return = null, $params = null) {
-		if ($hook instanceof \Elgg\Hook) {
-			$type = $hook->getType();
-			$return = $hook->getValue();
-			$params = $hook->getParams();
-		}
+    public static function getPostProperties(\Elgg\Hook $hook) {
+		$return = $hook->getValue();
+		$params = $hook->getParams();
 
 		$fields[] = 'location';
 		$fields[] = 'address';
